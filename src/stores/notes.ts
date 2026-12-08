@@ -28,7 +28,9 @@ export const useNotesStore = defineStore('notes', () => {
     async function findAllNotes() {
         try {
             const data = await NotesService.findAll();
-            notes.value = data.data;
+
+            console.log("GET notes data:", data);
+            notes.value = data;
         }
         catch(e) {
             console.error(`Error in GET notes: ${e}`);
@@ -62,7 +64,7 @@ export const useNotesStore = defineStore('notes', () => {
 
             if (index != -1) {
                 console.log(updateNote.data);
-                notes.value[index] = updateNote.data;
+                notes.value[index] = updateNote;
             }
         } catch(e) {
             console.error(`Error in PATCH note: ${e}`);

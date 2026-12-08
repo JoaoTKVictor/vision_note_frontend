@@ -1,18 +1,25 @@
 <script setup lang="ts">
 import { ref, Transition, onMounted } from 'vue';
-import { useNotesStore } from '@/stores';
+import { useNotesStore, useAuthStore} from '@/stores';
 import { useRouter } from 'vue-router';
 import type { NoteCreateDTO } from '@/types/notes';
 
+const authStore = useAuthStore();
 const notesStore = useNotesStore();
 const hoverNote = ref<string>("");
 const router = useRouter();
 
 onMounted(() => {
-    notesStore.findAllNotes();
+    if (authStore.state.isLoggedIn) {
+        notesStore.findAllNotes();
+    }
 })
 
 async function newNote() {
+    if (!authStore.state.isLoggedIn) {
+        authStore.state.modalLogin = true;
+        return;
+    }
     const note: NoteCreateDTO = {
         title: "",
         content: ""

@@ -13,7 +13,7 @@ body {
 
 :root {
     --font-principal: "JetBrains Mono", monospace;
-    --navbar-height: 6vh;
+    --navbar-height: 7vh;
     --aside-width: 18rem;
 }
 
@@ -40,6 +40,7 @@ body {
     --bg: #0D0D0D;
     --text: #F2F2F2;
     --second-text: #aaaaaa;
+    --third-text: #0D0D0D;
     --second-color-theme: #FFD633;
     --btn: #F2F2F2;
     --border: #4e4d4d;
@@ -54,6 +55,8 @@ body {
 :root[data-theme="light"] {
     --bg: #FFF;
     --text: #000;
+    --second-text: #808080;
+    --third-text: #FDFDFD;
     --second-color-theme: #093FA9; 
     --btn: #000;
     --border: #8b8989;
@@ -69,6 +72,7 @@ body {
     --bg: #000;
     --text: #FFD633;
     --second-text: #967b0f;
+    --third-text: #000;
     --second-color-theme: #edc00f;
     --btn: #FFD633;
     --border: #FFD633;
